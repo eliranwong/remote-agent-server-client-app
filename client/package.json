@@ -8,6 +8,7 @@
     "typecheck": "vue-tsc --noEmit",
     "build": "vite build",
     "preview": "vite preview",
+    "cap:assets": "npx @capacitor/assets generate --iconBackgroundColor '#0b1120' --iconBackgroundColorDark '#0b1120'",
     "cap:sync": "npm run build && npx cap sync",
     "cap:ios": "npm run build && npx cap sync ios && npx cap open ios",
     "cap:android": "npm run build && npx cap sync android && npx cap open android"
@@ -15,6 +16,7 @@
   "dependencies": {
     "@capacitor/android": "^7.6.11",
     "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.6.11",
     "dompurify": "^3.2.4",
     "marked": "^15.0.7",
     "vue": "^3.5.13"

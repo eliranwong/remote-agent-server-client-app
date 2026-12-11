@@ -23,6 +23,7 @@ cd client
 npm install
 npm run build
 npx cap add ios
+npm run cap:assets   # Generates all iOS AppIcon sizes from client/resources/icon.png
 npx cap sync ios
 npx cap open ios
 ```
@@ -38,6 +39,7 @@ cd client
 npm install
 npm run build
 npx cap add android
+npm run cap:assets   # Generates all Android adaptive icons from client/resources/icon.png
 npx cap sync android
 npx cap open android
 ```
