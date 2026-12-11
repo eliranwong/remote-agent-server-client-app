@@ -317,18 +317,32 @@ watch(
               <span v-if="msg.streaming" class="pulse-dot">● streaming</span>
             </div>
 
-            <!-- Collapsible Thinking -->
+            <!-- 1. Agent Thinking Monologue -->
             <details v-if="msg.thinking" class="thinking-box" :open="msg.streaming">
-              <summary>Thinking</summary>
+              <summary>🧠 Agent Thinking Monologue</summary>
               <pre class="thinking-pre">{{ msg.thinking }}</pre>
             </details>
 
-            <!-- Tool Activity -->
-            <details v-if="msg.tools && msg.tools.length > 0" class="tools-box">
-              <summary>Tools ({{ msg.tools.length }})</summary>
-              <ul class="tool-list">
+            <!-- 2. Currently Executed Tool/Skill -->
+            <details
+              v-if="msg.toolStatus || (msg.tools && msg.tools.length > 0) || (msg.toolOutputs && msg.toolOutputs.length > 0)"
+              class="tools-box"
+              :open="msg.streaming"
+            >
+              <summary>
+                🛠️ Currently Executed Tool/Skill<template v-if="msg.tools?.length"> ({{ msg.tools.length }})</template>
+              </summary>
+              <div v-if="msg.toolStatus" class="tool-status-line">{{ msg.toolStatus }}</div>
+              <ul v-if="msg.tools && msg.tools.length > 0" class="tool-list">
                 <li v-for="(t, idx) in msg.tools" :key="idx">{{ t }}</li>
               </ul>
+              <pre v-if="msg.toolOutputs && msg.toolOutputs.length > 0" class="tool-output-pre">{{ msg.toolOutputs.join('\n---\n') }}</pre>
+            </details>
+
+            <!-- 3. System Logs (Stdout/Logger) -->
+            <details v-if="msg.logs" class="logs-box">
+              <summary>💻 System Logs (Stdout/Logger)</summary>
+              <pre class="logs-pre">{{ msg.logs }}</pre>
             </details>
 
             <!-- Main Content -->
@@ -466,6 +480,7 @@ watch(
 .messages-scroll {
   flex: 1;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 16px;
 }
 
@@ -522,12 +537,14 @@ watch(
 }
 
 .msg-bubble {
-  max-width: 92%;
+  max-width: 95%;
   border-radius: 12px;
   padding: 10px 14px;
   border: 1px solid var(--border);
   background: var(--bg-elev);
   min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .msg-row.user .msg-bubble {
@@ -571,30 +588,49 @@ watch(
 }
 
 .thinking-box,
-.tools-box {
+.tools-box,
+.logs-box {
   margin: 6px 0 8px;
   padding: 6px 10px;
   border-radius: 8px;
   background: var(--bg-panel);
   border: 1px solid var(--border);
   font-size: 12px;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .thinking-box summary,
-.tools-box summary {
+.tools-box summary,
+.logs-box summary {
   cursor: pointer;
   color: var(--text-muted);
   font-weight: 600;
 }
 
-.thinking-pre {
+.thinking-pre,
+.tool-output-pre,
+.logs-pre {
   margin: 6px 0 0;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11.5px;
   color: var(--text-muted);
   max-height: 240px;
   overflow-y: auto;
+  overflow-x: auto;
+}
+
+.tool-status-line {
+  margin-top: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--accent-hover);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .tool-list {
@@ -603,6 +639,14 @@ watch(
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11.5px;
   color: var(--text-muted);
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tool-list li {
+  margin-bottom: 3px;
 }
 
 .msg-error {

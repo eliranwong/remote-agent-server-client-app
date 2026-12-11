@@ -189,7 +189,12 @@ watch(
       backend: t.backend,
       persona: t.persona,
       skill: t.skill,
-      messages: t.messages.slice(-50).map((m) => ({ ...m, streaming: false })),
+      messages: t.messages.slice(-50).map((m) => ({
+        ...m,
+        logs: m.logs ? m.logs.slice(-8192) : undefined,
+        toolOutputs: m.toolOutputs ? m.toolOutputs.slice(-10).map((o) => o.slice(-4096)) : undefined,
+        streaming: false,
+      })),
     })),
   }),
   (val) => saveJSON(STORAGE_TABS, val),
@@ -757,8 +762,10 @@ export async function sendPrompt(promptText: string): Promise<void> {
     role: 'assistant',
     content: '',
     thinking: '',
+    toolStatus: '',
     tools: [],
     toolOutputs: [],
+    logs: '',
     backend: tab.backend,
     persona: tab.persona,
     skill: tab.skill,
@@ -798,10 +805,14 @@ export async function sendPrompt(promptText: string): Promise<void> {
             assistantMsg.thinking = ev.content
             break
           case 'tool':
+            assistantMsg.toolStatus = ev.content
             assistantMsg.tools = [...(assistantMsg.tools || []), ev.content]
             break
           case 'tool_output':
             assistantMsg.toolOutputs = [...(assistantMsg.toolOutputs || []), ev.content]
+            break
+          case 'log':
+            assistantMsg.logs = (assistantMsg.logs || '') + ev.content
             break
           case 'error':
             assistantMsg.error = ev.content

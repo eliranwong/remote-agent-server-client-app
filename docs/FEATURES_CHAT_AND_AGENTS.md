@@ -48,10 +48,13 @@ This guarantees the server stops consuming tokens and CPU immediately, while lea
 
 ---
 
-## Thinking, Tool Activity & Chat Export
+## Agent Thinking Monologue, Tool/Skill Execution & System Logs
 
-- **Collapsible Thinking:** Live reasoning/thought blocks stream inside an expandable `Thinking` section.
-- **Tool Activity:** Every tool invocation is logged in a collapsible `Tools (N)` list.
-- **Clickable Workspace Links:** Relative file links in an agent's reply (e.g. `earnings-price/AMD.md`) open directly in the Reader pane.
+Every agent response streams a 3-panel live pipeline (matching BibleMate):
+
+1. **🧠 Agent Thinking Monologue:** Streams live reasoning/thoughts in real time (including a 250ms SQLite/transcript watcher for Antigravity `agy` and subagents).
+2. **🛠️ Currently Executed Tool/Skill:** Displays the active tool/skill status, full list of tool calls, and captured tool outputs.
+3. **💻 System Logs (Stdout/Logger):** Captures live CLI startup, stderr, and runner logs in a collapsible drawer.
+- **Clickable Workspace Links:** Relative or `file://` file links in an agent's reply (e.g. `earnings-price/AMD.md`) open directly in the Reader pane.
 - **Export Chat (`⬇`):** Exports the active tab's conversation to a downloadable `.md` file.
 - **Clear Session (`🗑`):** Clears the active tab's messages and resets that tab's CLI resume session on the server.

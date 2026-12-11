@@ -234,6 +234,19 @@ func (r *Runner) Stream(parentCtx context.Context, ws *config.WorkspaceConfig, t
 
 	onEvent("log", "starting "+id+" in "+ws.Name+"\n")
 
+	var agyState *agyLiveState
+	if id == "agy" {
+		resumeID := r.getSession(ws.ID, tabID, id)
+		floor := 0
+		if resumeID != "" {
+			if maxIdx := maxAgyStepIndex(resumeID, agyDataDirs()); maxIdx >= 0 {
+				floor = maxIdx + 1
+			}
+		}
+		agyState = &agyLiveState{resume: resumeID, floor: floor}
+		go watchAgyLive(ctx, agyState, onEvent)
+	}
+
 	board := newThoughtBoard()
 	emit := func(kind, content string) {
 		switch kind {
@@ -279,6 +292,11 @@ func (r *Runner) Stream(parentCtx context.Context, ws *config.WorkspaceConfig, t
 		}
 		if sid := sessionIDFromEvent(obj); sid != "" {
 			r.setSession(ws.ID, tabID, id, sid)
+			if agyState != nil {
+				agyState.note(obj)
+			}
+		} else if agyState != nil {
+			agyState.note(obj)
 		}
 		evType, _ := obj["type"].(string)
 		if evType == "assistant" && sawStream {

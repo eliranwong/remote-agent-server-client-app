@@ -85,8 +85,10 @@ export interface ChatMessage {
   role: 'user' | 'assistant'
   content: string
   thinking?: string
+  toolStatus?: string
   tools?: string[]
   toolOutputs?: string[]
+  logs?: string
   error?: string
   backend?: string
   persona?: string
