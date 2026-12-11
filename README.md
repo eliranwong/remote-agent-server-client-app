@@ -1,29 +1,56 @@
 # Remote Agent Server & Client App
 
-A general-purpose, **multi-server, multi-workspace** remote agent server (Go) and cross-platform client app (Vue 3 + Capacitor + Wails) for working with subscribed CLI agents (`agy`, `claude`, `codex`, `grok`) running on your own workstation or server—from **iPhone, Android, Web/PWA, macOS, Windows, and Linux**.
+**Take your subscribed AI CLI agents and agentic workspaces anywhere—from iPhone, Android, Web, macOS, Windows, and Linux, with zero extra API keys.**
+
+If you already subscribe to **Antigravity (`agy`)**, **Claude Code (`claude`)**, **Codex (`codex`)**, or **Grok Build (`grok`)** and have agentic workspaces on your computer—complete with custom `agents.md` personas, `skills/`, slash commands, local scripts, and data—you've probably hit the same wall: those powerful CLI agents are stuck in a terminal on one machine.
+
+**Remote Agent Server & Client App** turns any workstation or server into a private, real-time AI workspace hub. You run the lightweight Go server (`agent-server`) next to your workspaces, and connect from any device using the cross-platform client app—streaming live reasoning, tool execution, and Markdown reports straight to your screen.
 
 ---
 
-## Key Features
+## Why Use Remote Agent Server?
 
-- **Workspace-Agnostic Remote Agent Server (Go):**
-  - Run against **any** agentic workspace (e.g. `agentic-trading-ecosystem`, research repos, software projects, notes).
-  - Host **one or multiple named workspaces** from a single server instance.
-  - Zero-config single-workspace mode (`agent-server --workspace /path/to/dir`) or full YAML/JSON configuration (`server.yaml`).
-  - Flexible **port configuration** (`--port`, `--listen`, `AGENT_SERVER_PORT`, or `--auto-port` fallback) to avoid conflicts with other local services.
-  - Streams live reasoning/thinking, tool calls, and Markdown replies over WebSocket (`/events`) with per-workspace session isolation and cancellation.
-- **Configurable File Tree (Server Security + Client UX):**
-  - **Server-side:** Expose explicit folders (`roots`) with optional custom labels, sort order (`asc`/`desc`), `read_only`, and extension filters—**or** auto-discover the entire workspace root (`roots: ["*"]`) while honoring `.gitignore` and ignore patterns (`.git`, `.env*`, `node_modules`, `.venv`, etc.).
-  - **Client-side:** Within what the server allows, users can **pin** favorite folders to the top, **hide** folders locally per workspace, and filter files in real time.
-- **Multi-Server & Multi-Workspace Left Drawer:**
-  - Configure **multiple servers** in Settings (e.g. *Home Mac*, *Office Linux*, *Cloud VPS*), including one-click **Pairing URI** import (`agentapp://connect?...`).
-  - Left drawer menu displays each server's online/offline status and auto-discovered workspaces—switch between any server/workspace in one tap.
-- **Rich Multi-Format File Viewer & Editor:**
-  - Markdown preview + editor, JSON pretty-printer, CSV/TSV table preview, code/text viewer & editor, image viewer, PDF preview, plus rename, delete, and raw file download.
-- **All Platforms from One Codebase:**
-  - **Web / PWA** (can be embedded directly into the Go server binary via `make bundle-web`)
-  - **iOS & Android** via **Capacitor** (no embedded Go needed on mobile!)
-  - **macOS, Windows, Linux** via **Wails v2**
+- **Use Your Existing AI Subscriptions (No Extra API Keys):** Runs the official `agy`, `claude`, `codex`, and `grok` CLI tools directly on your host machine using your signed-in plan subscriptions—no separate per-token API billing required.
+- **Full Access to Agentic Workspaces (Agents, Skills & Scripts):** Unlike generic mobile chat apps that only know plain text, agents run *inside* your actual workspace directory with access to your `.agents/`, `.claude/`, `.codex/`, and `.grok/` personas, skills, slash commands, Python/shell scripts, and local files.
+- **Live Streaming from Server to Client:** Watch the agent's **Thinking**, **Tool Calls**, and **Markdown** output stream in real time over WebSocket—whether you're on the same Mac, across home Wi-Fi, over Tailscale, or on the road.
+- **Guaranteed Stop (Zero Wasted Tokens):** Clicking **■ Stop** aborts the stream and immediately terminates the agent's entire server process group (including child scripts).
+
+---
+
+## Practical Use Cases
+
+1. **AI Research & Trading Workstation on the Go:**
+   Leave your Mac Studio or Linux box running `agentic-trading-ecosystem` (or any research repo). From your iPhone or iPad, trigger `/ticker-deep-dive` or `/wiim`, watch the agent run market scripts, tap the generated report link in the reply, and read wide financial tables comfortably in the Reader.
+2. **Remote Software Engineering from Any Device:**
+   Connect to multiple dev machines (*Home Mac*, *Office Linux*, *Cloud VPS*), browse project files, inspect logs, ask Claude Code or Codex to investigate a bug, and review or edit code remotely.
+3. **Parallel Multi-Tab Workflows:**
+   Start a long deep-dive analysis in **Tab 1**, open **Tab 2** on the **same** server and workspace to ask another question while Tab 1 streams in the background, and get a green completion indicator when Tab 1 finishes.
+4. **Team & Role-Based Workspace Sharing:**
+   Run multiple `agent-server` instances on one host with different configs and ports—for example, exposing all read/write workspaces to senior staff on port `9420` and a curated read-only subset to general staff on port `9421` (see [Multi-Instance Guide](docs/ADVANCED_MULTI_INSTANCE.md)).
+
+---
+
+## Distinctive Features
+
+### Multi-Server, Multi-Workspace & Multi-Tab
+- **Left Drawer Switcher:** Add multiple servers in Settings (with one-click `agentapp://connect?...` Pairing URI import), see live online/offline status dots, and switch between any server and workspace in one tap. Collapsible via `☰`, `«`, or `⌘B` / `Ctrl+B`.
+- **Independent Tabs:** Each tab keeps its own server, workspace, backend, persona, skill, CLI session, chat history, and open Reader file—with **Close**, **Close Other Tabs**, and **Close All Tabs**.
+
+### Smart Composer & Agent Controls
+- **`/` Auto-Suggestions:** Typing `/` pops up a live-filtered list of all discovered workspace **commands** and **skills** (`↑`/`↓` to navigate, `Tab`/`Enter` to insert).
+- **Safe Multi-Line Composing:** `Enter` starts a new line; `⌘S` / `Ctrl+S` (or `⌘↵` / `Ctrl+↵`) sends the prompt.
+- **Auto-Discovered Catalog:** Automatically loads personas from `agents.md` / `AGENTS.md`, skills from `skills/`, and slash commands from `commands/` & `workflows/`.
+
+### Configurable File Tree & Rich Reader
+- **Two-Layer File Tree:** The server defines exposed folders (`roots` allowlist or `"*"` auto-discovery), `.gitignore` rules, and `read_only` boundaries; the client lets you **pin (`📌`)** favorite folders to the top, **hide (`🙈`)** noisy ones locally, and filter files in real time.
+- **Clickable Report Links:** Tapping relative or `file://` links in an agent's reply opens the file straight in the Reader.
+- **Multi-Format Viewer & Editor:** Renders Markdown (with horizontally scrollable, readable tables), CSV/TSV tables, pretty-printed JSON, code/text, images, and PDFs. Supports remote editing with `409 Conflict` protection and auto-reload after agent turns.
+- **Draggable Splitter & Maximize Mode:** Resize Chat and Reader smoothly on desktop (double-click to reset 50/50), or click **⤢ Maximize** (`Esc` to restore) for distraction-free reading. On mobile (`≤ 860px`), Chat and Reader switch cleanly at full width.
+
+### All Platforms from One Codebase
+- **Web / PWA:** Embedded directly inside `agent-server` (`make bundle-web`)—works in any browser.
+- **Desktop (macOS, Windows, Linux):** Native Wails v2 app with built-in **Check for Updates on Launch** (toggleable) and one-click **Restart & Update**.
+- **Mobile (iOS & Android):** Capacitor app communicating over HTTP + WebSocket (no embedded Go runtime required on mobile).
 
 ---
 
