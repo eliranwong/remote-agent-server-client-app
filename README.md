@@ -166,6 +166,7 @@ remote-agent-server-client-app/
 - [Architecture & Protocol](docs/ARCHITECTURE.md)
 - [Server & File Tree Configuration Reference](docs/CONFIGURATION.md)
 - [Building for Web, iOS, Android, Desktop, and Docker](docs/PLATFORMS.md)
+- [Android Termux Setup (Run Server & Agents Directly on Android)](https://github.com/eliranwong/termux-agents-setup)
 - [Release Build Scripts](build/bin/scripts/README.md)
 
 ### Detailed Feature Guides
