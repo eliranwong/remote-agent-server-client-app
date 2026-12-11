@@ -44,3 +44,13 @@ export async function applyDesktopAppUpdate(): Promise<string> {
     return err?.message || 'Update failed'
   }
 }
+
+export function openExternalURL(url: string): void {
+  if (typeof window === 'undefined') return
+  const wailsRuntime = (window as any).runtime
+  if (wailsRuntime && typeof wailsRuntime.BrowserOpenURL === 'function') {
+    wailsRuntime.BrowserOpenURL(url)
+    return
+  }
+  window.open(url, '_blank', 'noopener,noreferrer')
+}

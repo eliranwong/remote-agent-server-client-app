@@ -13,9 +13,13 @@ import {
   updateServer,
 } from '../stores/appStore'
 import { getServerInfo, parsePairingURI } from '../services/remoteClient'
-import { isDesktopApp } from '../services/desktopBridge'
+import { isDesktopApp, openExternalURL } from '../services/desktopBridge'
+
+const REPO_URL = 'https://github.com/eliranwong/remote-agent-server-client-app'
+const DOCS_URL = 'https://github.com/eliranwong/remote-agent-server-client-app/tree/main/docs'
 
 const desktopMode = ref(isDesktopApp())
+const showShortcuts = ref(false)
 
 watch(
   () => state.settingsOpen,
@@ -247,6 +251,39 @@ function resetFolderVisibility() {
             </button>
           </div>
         </section>
+
+        <!-- Information & Copyright -->
+        <section class="settings-section info-section">
+          <h3>Information</h3>
+          <div class="info-list">
+            <button class="info-row" @click="openExternalURL(REPO_URL)">
+              <span class="info-icon">&lt;/&gt;</span>
+              <span>Source code</span>
+            </button>
+            <button class="info-row" @click="openExternalURL(DOCS_URL)">
+              <span class="info-icon">📖</span>
+              <span>Documentation</span>
+            </button>
+            <button class="info-row" @click="showShortcuts = !showShortcuts">
+              <span class="info-icon">⌨️</span>
+              <span>Keyboard Shortcuts</span>
+            </button>
+          </div>
+
+          <div v-if="showShortcuts" class="shortcuts-box">
+            <div class="shortcut-row"><span>Send prompt</span><kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd> or <kbd>⌘↵</kbd></div>
+            <div class="shortcut-row"><span>New line in composer</span><kbd>Enter</kbd></div>
+            <div class="shortcut-row"><span>Slash commands &amp; skills</span><kbd>/</kbd></div>
+            <div class="shortcut-row"><span>Toggle left drawer</span><kbd>⌘B</kbd> / <kbd>Ctrl+B</kbd></div>
+            <div class="shortcut-row"><span>Save open file in editor</span><kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd></div>
+            <div class="shortcut-row"><span>Restore maximized reader</span><kbd>Esc</kbd></div>
+          </div>
+
+          <div class="about-footer">
+            <div class="about-title">Remote Agent Client</div>
+            <div class="about-copy">© 2026 Eliran Wong</div>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -460,6 +497,92 @@ function resetFolderVisibility() {
 
 .update-status {
   font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.info-section {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text);
+  text-align: left;
+}
+
+.info-row:hover {
+  background: var(--bg-hover);
+}
+
+.info-icon {
+  width: 24px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.shortcuts-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.shortcuts-box kbd {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+}
+
+.about-footer {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.about-copy {
+  font-size: 13px;
   color: var(--text-muted);
 }
 </style>
