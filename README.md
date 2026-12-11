@@ -27,6 +27,35 @@ A general-purpose, **multi-server, multi-workspace** remote agent server (Go) an
 
 ---
 
+## Downloads (GitHub Releases)
+
+Prebuilt binaries and mobile packages are available on the [GitHub Releases](https://github.com/eliranwong/remote-agent-server-client-app/releases/latest) page:
+
+### Desktop & Mobile Client Apps
+| Platform | Architecture / Format | Release Asset |
+| --- | --- | --- |
+| **macOS** | Universal (`arm64` + `amd64`) | `RemoteAgentClient-macOS-universal.zip` |
+| **Linux** | `x86_64` (`amd64`) | `RemoteAgentClient-Linux-amd64.zip` |
+| **Linux** | `arm64` | `RemoteAgentClient-Linux-arm64.zip` |
+| **Windows** | `x86_64` (`amd64`) | `RemoteAgentClient-Windows-amd64.exe.zip` |
+| **Windows** | `arm64` | `RemoteAgentClient-Windows-arm64.exe.zip` |
+| **Android** | APK (sideloadable) | `RemoteAgentClient-Android.apk` |
+| **iOS / iPadOS** | IPA *(development-signed; sideload or re-sign as needed)* | `RemoteAgentClient-iOS.ipa` |
+
+### Remote Agent Server (`agent-server` with embedded Web/PWA UI)
+| Platform | Architecture | Release Asset |
+| --- | --- | --- |
+| **macOS** | Apple Silicon (`arm64`) | `agent-server-macOS-arm64.zip` |
+| **macOS** | Intel (`amd64`) | `agent-server-macOS-amd64.zip` |
+| **Linux** | `x86_64` (`amd64`) | `agent-server-Linux-amd64.zip` |
+| **Linux** | `arm64` | `agent-server-Linux-arm64.zip` |
+| **Windows** | `x86_64` (`amd64`) | `agent-server-Windows-amd64.exe.zip` |
+| **Windows** | `arm64` | `agent-server-Windows-arm64.exe.zip` |
+
+> **Tip:** To run without building from source, download `agent-server` for your server OS, unzip it, and run `./agent-server --workspace "MyProject=/path/to/repo" --generate-token`, then connect from any client app or browser.
+
+---
+
 ## Quick Start
 
 ### 1. Start the Remote Agent Server (Zero-Config)
