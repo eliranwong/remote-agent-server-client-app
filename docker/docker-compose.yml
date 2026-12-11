@@ -1,0 +1,17 @@
+services:
+  remote-agent-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: remote-agent-server
+    restart: unless-stopped
+    ports:
+      # Change the left-hand port (e.g. "9425:9420") to avoid any host port conflict
+      - "${AGENT_HOST_PORT:-9420}:9420"
+    environment:
+      AGENT_SERVER_TOKEN: "${AGENT_SERVER_TOKEN:-change-me}"
+      AGENT_SERVER_LISTEN: "0.0.0.0:9420"
+    volumes:
+      - ../server.yaml:/etc/agent-server/server.yaml:ro
+      # Mount your workspaces at the paths referenced in server.yaml
+      - /path/to/your/workspace:/workspaces/trading

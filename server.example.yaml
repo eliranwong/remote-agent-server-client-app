@@ -1,0 +1,91 @@
+# Remote Agent Server configuration example
+# Copy to server.yaml and edit paths/tokens for your machine.
+# You can also skip this file and run:
+#   agent-server --workspace /path/to/your/workspace --port 9420
+
+server:
+  # Friendly name shown in the client app
+  name: "My Workstation"
+  # Address and port to bind. Overridden by --listen / --port / AGENT_SERVER_PORT.
+  # Use 0.0.0.0:9420 for LAN/Tailscale access, or 127.0.0.1:9420 for local-only.
+  listen: "0.0.0.0:9420"
+  # If true and the requested port is already in use, automatically pick the next free port.
+  auto_port: false
+  # Bearer token required by clients. Strongly recommended when binding to 0.0.0.0.
+  # Can also be set via AGENT_SERVER_TOKEN or --token.
+  token: "change-me-to-a-strong-random-token"
+  # Optional: serve the built Vue web client from this directory (or use embedded UI).
+  static_dir: ""
+
+# Define one or more agentic workspaces hosted by this server.
+# Clients automatically discover all configured workspaces and can switch between them
+# from the left drawer menu.
+workspaces:
+  - id: "trading"
+    name: "Trading Ecosystem"
+    description: "Agentic trading research, scans, and deep dives"
+    icon: "📈"
+    color: "#10b981"
+    path: "/path/to/agentic-trading-ecosystem"
+    default_backend: "claude"
+    # Optional system instructions appended to agent runs in this workspace
+    instructions: "Stay within the workspace root and save reports with relative paths."
+    files:
+      # Explicit folder list (each entry can be a string or an object with custom options).
+      # To expose the entire workspace root automatically, omit `roots` or set `roots: [{ path: "*" }]`.
+      roots:
+        - path: "ticker-deep-dive"
+          label: "Ticker Deep Dives"
+          sort: "desc"
+        - path: "multiple-scans"
+          label: "Multiple Scans"
+          sort: "desc"
+        - path: "individual-scans"
+          label: "Individual Scans"
+          sort: "desc"
+        - path: "news-impact"
+          label: "News Impact"
+          sort: "desc"
+        - path: "plans"
+          label: "Plans"
+        - path: "docs"
+          label: "Docs"
+          read_only: true
+        - path: "logs"
+          label: "Logs"
+          read_only: true
+          sort: "desc"
+      # Also expose top-level files in the workspace root (e.g. trades.md, watchlist.md, README.md)
+      include_root_files: true
+      # Ignore sensitive or noisy files/directories
+      ignore:
+        - ".git"
+        - "node_modules"
+        - ".venv"
+        - "__pycache__"
+        - ".env"
+        - ".env.*"
+        - "*.pyc"
+      respect_gitignore: true
+      # Empty list = allow all non-ignored files; or restrict e.g. [".md", ".json", ".csv", ".txt", ".png"]
+      extensions: []
+      max_file_size_mb: 12
+      max_depth: 6
+      read_only: false
+
+  - id: "general-workspace"
+    name: "General Project"
+    description: "Auto-discovered workspace exposing all non-ignored folders"
+    icon: "🗂️"
+    color: "#6366f1"
+    path: "/path/to/any/project"
+    default_backend: "agy"
+    files:
+      # Auto-discover everything in the workspace root minus ignore rules & .gitignore
+      roots:
+        - path: "*"
+      include_root_files: true
+      respect_gitignore: true
+      max_file_size_mb: 10
+      max_depth: 6
+      read_only: false

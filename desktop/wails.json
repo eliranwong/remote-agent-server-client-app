@@ -1,0 +1,19 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "RemoteAgentClient",
+  "outputfilename": "RemoteAgentClient",
+  "frontend:dir": "../client",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "http://localhost:5173",
+  "author": {
+    "name": "Remote Agent Contributors"
+  },
+  "info": {
+    "companyName": "Remote Agent",
+    "productName": "Remote Agent Client",
+    "productVersion": "0.1.0",
+    "comments": "Multi-server, multi-workspace client for remote AI CLI agents"
+  }
+}

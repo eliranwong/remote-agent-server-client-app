@@ -1,0 +1,32 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Go
+/server/bin/
+/server/agent-server
+/server/internal/webui/dist/
+!/server/internal/webui/dist/.gitkeep
+*.test
+*.out
+
+# Node / Frontend
+/client/node_modules/
+/client/dist/
+/client/.vite/
+/client/ios/
+/client/android/
+npm-debug.log*
+
+# Desktop (Wails)
+/desktop/build/bin/
+/desktop/frontend/
+
+# Local config & secrets
+server.yaml
+server.local.yaml
+.env
+.env.*
