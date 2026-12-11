@@ -176,4 +176,5 @@ remote-agent-server-client-app/
 - [Mobile & Desktop Experience + Custom App Icon](docs/FEATURES_MOBILE_AND_DESKTOP.md)
 
 ### Advanced Topics
+- [Home Server Remote Access (Tailscale & Cloudflare Tunnel)](docs/ADVANCED_HOME_SERVER_REMOTE_ACCESS.md)
 - [Running Multiple Server Instances & Role-Based Workspace Isolation](docs/ADVANCED_MULTI_INSTANCE.md)
